@@ -6,8 +6,23 @@
     <h1 class="font-display text-3xl font-semibold mb-5 tracking-tight">Create account</h1>
     <form method="post" class="space-y-4">
         {% csrf_token %}
-        {{ form.as_p }}
+        {% for field in form %}
+            <div>
+                <label class="block text-sm font-medium mb-1" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">{{ field.help_text|safe }}</p>
+                {% endif %}
+                {% if field.errors %}
+                    <p class="text-sm text-red-700 mt-1">{{ field.errors|striptags }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
         <button class="w-full btn-primary py-2.5">Register</button>
     </form>
+    <p class="text-sm mt-4">
+        Already registered?
+        <a href="{% url 'login' %}" class="text-indigo-700 dark:text-indigo-300 font-medium">Login here</a>
+    </p>
 </div>
 {% endblock %}
