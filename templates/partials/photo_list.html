@@ -1,0 +1,18 @@
+<div id="photo-list" class="grid md:grid-cols-3 gap-3">
+    {% for photo in memorial.photos.all %}
+        <div class="border border-slate-200 dark:border-slate-700 rounded-xl p-2 bg-white/70 dark:bg-slate-900/35">
+            <img src="{{ photo.image.url }}" class="h-40 w-full object-cover rounded" alt="photo">
+            <p class="text-sm mt-2">{{ photo.caption }}</p>
+            <button
+                hx-post="{% url 'photo_delete_htmx' memorial.pk photo.id %}"
+                hx-target="#photo-list"
+                hx-swap="outerHTML"
+                class="mt-2 btn-danger text-xs"
+            >
+                Delete
+            </button>
+        </div>
+    {% empty %}
+        <p class="text-slate-500">No photos uploaded yet.</p>
+    {% endfor %}
+</div>

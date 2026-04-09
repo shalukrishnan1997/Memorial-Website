@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Memorial Hub{% endblock %}
+{% block content %}
+<div class="flex flex-col md:flex-row gap-4 md:items-center md:justify-between mb-6">
+    <h1 class="font-display text-3xl md:text-4xl font-bold tracking-tight">Your Memorial Dashboard</h1>
+    <a href="{% url 'memorial_create' %}" class="btn-primary">+ New Memorial</a>
+</div>
+
+<form method="get" class="mb-6">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search memorials by name..." class="w-full md:w-[28rem]">
+</form>
+
+<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+    {% for memorial in memorials %}
+        <div class="section-card p-5">
+            <div class="flex items-center justify-between gap-3">
+                <h2 class="text-xl font-semibold tracking-tight">{{ memorial.full_name }}</h2>
+                <span class="text-xs font-semibold px-2 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">{{ memorial.get_status_display }}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mt-4 text-sm">
+                <div class="bg-slate-100/70 dark:bg-slate-700/60 p-2 rounded-lg">Memories: {{ memorial.memories_count }}</div>
+                <div class="bg-slate-100/70 dark:bg-slate-700/60 p-2 rounded-lg">Photos: {{ memorial.photos_count }}</div>
+                <div class="bg-slate-100/70 dark:bg-slate-700/60 p-2 rounded-lg">Videos: {{ memorial.videos_count }}</div>
+                <div class="bg-slate-100/70 dark:bg-slate-700/60 p-2 rounded-lg">Condolences: {{ memorial.condolences_count }}</div>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-4">
+                <a href="{% url 'memorial_manage' memorial.pk %}" class="btn-primary text-sm">Manage</a>
+                <a href="{% url 'memorial_update' memorial.pk %}" class="btn-soft text-sm">Edit</a>
+                <a href="{% url 'condolence_list' memorial.pk %}" class="btn-soft text-sm">Condolences</a>
+                <a href="{{ memorial.get_absolute_url }}" class="btn-soft text-sm">Public Page</a>
+            </div>
+        </div>
+    {% empty %}
+        <p class="section-card p-6">You have not created a memorial yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

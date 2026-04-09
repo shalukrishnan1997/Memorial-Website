@@ -1,0 +1,22 @@
+<div id="video-list" class="grid md:grid-cols-2 gap-3">
+    {% for video in memorial.videos.all %}
+        <div class="border border-slate-200 dark:border-slate-700 rounded-xl p-3 bg-white/70 dark:bg-slate-900/35">
+            {% if video.video_file %}
+                <video src="{{ video.video_file.url }}" controls class="w-full rounded"></video>
+            {% elif video.video_url %}
+                <p class="text-sm break-all">{{ video.video_url }}</p>
+            {% endif %}
+            <p class="text-sm mt-2">{{ video.caption }}</p>
+            <button
+                hx-post="{% url 'video_delete_htmx' memorial.pk video.id %}"
+                hx-target="#video-list"
+                hx-swap="outerHTML"
+                class="mt-2 btn-danger text-xs"
+            >
+                Delete
+            </button>
+        </div>
+    {% empty %}
+        <p class="text-slate-500">No videos uploaded yet.</p>
+    {% endfor %}
+</div>

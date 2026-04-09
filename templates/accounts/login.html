@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Login | Memorial Hub{% endblock %}
+{% block content %}
+<div class="max-w-lg mx-auto section-card p-6 md:p-8">
+    <p class="text-sm uppercase tracking-[0.18em] text-indigo-700 dark:text-indigo-300 font-semibold mb-2">Member Access</p>
+    <h1 class="font-display text-3xl font-semibold mb-5 tracking-tight">Welcome back</h1>
+    <form method="post" class="space-y-4">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="w-full btn-primary py-2.5">Login</button>
+    </form>
+</div>
+{% endblock %}

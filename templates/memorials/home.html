@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Memorial Hub{% endblock %}
+{% block content %}
+<section class="section-card p-8 md:p-12 mb-10 overflow-hidden relative">
+    <div class="absolute inset-y-0 right-0 w-2/5 bg-gradient-to-l from-indigo-100/70 to-transparent dark:from-indigo-900/40"></div>
+    <div class="relative max-w-3xl">
+        <p class="text-sm uppercase tracking-[0.2em] text-indigo-700 dark:text-indigo-300 font-semibold mb-3">Preserve Memories Beautifully</p>
+        <h1 class="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4">A respectful place to honor every life story.</h1>
+        <p class="text-lg text-slate-600 dark:text-slate-300">Create premium memorial pages with stories, photos, videos, and heartfelt condolences from loved ones.</p>
+        {% if user.is_authenticated %}
+            <a href="{% url 'memorial_create' %}" class="btn-primary mt-7">Create Memorial</a>
+        {% endif %}
+    </div>
+</section>
+
+<section>
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-2xl font-semibold tracking-tight">Published Memorials</h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for memorial in featured_memorials %}
+            <a href="{{ memorial.get_absolute_url }}" class="section-card overflow-hidden hover:-translate-y-1 transition-transform duration-200">
+                {% if memorial.cover_image %}
+                    <img src="{{ memorial.cover_image.url }}" class="h-48 w-full object-cover" alt="{{ memorial.full_name }}">
+                {% endif %}
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold tracking-tight">{{ memorial.full_name }}</h3>
+                    <p class="text-sm text-slate-500 mt-1">{{ memorial.date_of_birth }} - {{ memorial.date_of_death }}</p>
+                    <p class="mt-2 text-slate-600 dark:text-slate-300">{{ memorial.subtitle|default:"In Loving Memory" }}</p>
+                </div>
+            </a>
+        {% empty %}
+            <p class="section-card p-6">No published memorials yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

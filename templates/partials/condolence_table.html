@@ -1,0 +1,33 @@
+<div id="condolence-table" class="section-card overflow-x-auto">
+    <table class="w-full text-left">
+        <thead class="bg-slate-100/90 dark:bg-slate-700/70">
+            <tr>
+                <th class="p-3">Visitor</th>
+                <th class="p-3">Message</th>
+                <th class="p-3">Status</th>
+                <th class="p-3">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for condolence in memorial.condolences.all %}
+                <tr class="border-t border-slate-200 dark:border-slate-700">
+                    <td class="p-3">{{ condolence.visitor_name }}</td>
+                    <td class="p-3">{{ condolence.message }}</td>
+                    <td class="p-3">
+                        {% if condolence.is_approved %}
+                            <span class="text-xs font-semibold px-2 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">Approved</span>
+                        {% else %}
+                            <span class="text-xs font-semibold px-2 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300">Hidden</span>
+                        {% endif %}
+                    </td>
+                    <td class="p-3 flex gap-2">
+                        <button hx-post="{% url 'condolence_toggle_htmx' memorial.pk condolence.id %}" hx-target="#condolence-table" hx-swap="outerHTML" class="btn-primary text-xs">Toggle</button>
+                        <button hx-post="{% url 'condolence_delete_htmx' memorial.pk condolence.id %}" hx-target="#condolence-table" hx-swap="outerHTML" class="btn-danger text-xs">Delete</button>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td class="p-3" colspan="4">No condolence messages yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

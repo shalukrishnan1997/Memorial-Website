@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Profile | Memorial Hub{% endblock %}
+{% block content %}
+<div class="section-card p-6 md:p-8 max-w-2xl">
+    <p class="text-sm uppercase tracking-[0.18em] text-indigo-700 dark:text-indigo-300 font-semibold mb-2">Account</p>
+    <h1 class="font-display text-3xl font-semibold title-accent">Profile</h1>
+    <p class="mt-3 subtle-text">Logged in as <strong>{{ user.username }}</strong>.</p>
+</div>
+{% endblock %}

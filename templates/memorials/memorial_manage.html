@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Manage {{ memorial.full_name }}{% endblock %}
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <div>
+        <p class="text-sm uppercase tracking-[0.18em] text-indigo-700 dark:text-indigo-300 font-semibold mb-1">Memorial Studio</p>
+        <h1 class="font-display text-3xl md:text-4xl font-bold title-accent">{{ memorial.full_name }}</h1>
+        <p class="subtle-text">Manage memories, photos, and videos with live updates.</p>
+    </div>
+    <a href="{% url 'dashboard' %}" class="btn-soft">Back</a>
+</div>
+
+<div x-data="{ tab: 'memories' }" class="section-card p-5 md:p-6">
+    <div class="flex gap-2 mb-5 flex-wrap">
+        <button @click="tab = 'memories'" :class="tab === 'memories' ? 'bg-indigo-600 text-white border-indigo-600' : ''" class="tab-chip">Memories</button>
+        <button @click="tab = 'photos'" :class="tab === 'photos' ? 'bg-indigo-600 text-white border-indigo-600' : ''" class="tab-chip">Photos</button>
+        <button @click="tab = 'videos'" :class="tab === 'videos' ? 'bg-indigo-600 text-white border-indigo-600' : ''" class="tab-chip">Videos</button>
+    </div>
+
+    <div x-show="tab === 'memories'" class="space-y-4">
+        <form
+            method="post"
+            enctype="multipart/form-data"
+            hx-post="{% url 'memory_create_htmx' memorial.pk %}"
+            hx-target="#memory-list"
+            hx-swap="outerHTML"
+            class="grid md:grid-cols-2 gap-3 border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-white/65 dark:bg-slate-900/35"
+        >
+            {% csrf_token %}
+            {{ memory_form.as_p }}
+            <div class="md:col-span-2">
+                <button class="btn-primary">Add Memory</button>
+            </div>
+        </form>
+        {% include "partials/memory_list.html" %}
+    </div>
+
+    <div x-show="tab === 'photos'" x-cloak class="space-y-4">
+        <form
+            method="post"
+            enctype="multipart/form-data"
+            hx-post="{% url 'photo_create_htmx' memorial.pk %}"
+            hx-target="#photo-list"
+            hx-swap="outerHTML"
+            class="border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-white/65 dark:bg-slate-900/35"
+        >
+            {% csrf_token %}
+            {{ photo_form.as_p }}
+            <button class="btn-primary">Upload Photo</button>
+        </form>
+        {% include "partials/photo_list.html" %}
+    </div>
+
+    <div x-show="tab === 'videos'" x-cloak class="space-y-4">
+        <form
+            method="post"
+            enctype="multipart/form-data"
+            hx-post="{% url 'video_create_htmx' memorial.pk %}"
+            hx-target="#video-list"
+            hx-swap="outerHTML"
+            class="border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-white/65 dark:bg-slate-900/35"
+        >
+            {% csrf_token %}
+            {{ video_form.as_p }}
+            <button class="btn-primary">Upload Video</button>
+        </form>
+        {% include "partials/video_list.html" %}
+    </div>
+</div>
+{% endblock %}

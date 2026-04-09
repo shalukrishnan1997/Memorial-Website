@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load embed_tags %}
+{% block title %}{{ memorial.full_name }} | Memorial{% endblock %}
+{% block content %}
+<article class="space-y-8">
+    <header class="section-card overflow-hidden">
+        {% if memorial.cover_image %}
+            <img src="{{ memorial.cover_image.url }}" class="w-full h-72 object-cover" alt="{{ memorial.full_name }}">
+        {% endif %}
+        <div class="p-6">
+            <h1 class="font-display text-4xl font-bold tracking-tight">{{ memorial.full_name }}</h1>
+            <p class="text-slate-500 mt-2">{{ memorial.date_of_birth }} - {{ memorial.date_of_death }}</p>
+            <p class="mt-3 text-lg italic">{{ memorial.subtitle }}</p>
+            {% if memorial.tribute_quote %}<blockquote class="mt-4 border-l-4 border-indigo-500 pl-4 italic">{{ memorial.tribute_quote }}</blockquote>{% endif %}
+        </div>
+    </header>
+
+    <section class="grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 section-card p-6">
+            <h2 class="text-2xl font-semibold mb-3">Life Story</h2>
+            <p class="whitespace-pre-line">{{ memorial.biography }}</p>
+            {% if memorial.family_details %}<h3 class="font-semibold mt-6">Family</h3><p class="whitespace-pre-line">{{ memorial.family_details }}</p>{% endif %}
+            {% if memorial.event_details %}<h3 class="font-semibold mt-6">Memorial Event</h3><p class="whitespace-pre-line">{{ memorial.event_details }}</p>{% endif %}
+            {% if memorial.memorial_location %}<h3 class="font-semibold mt-6">Memorial Location</h3><p>{{ memorial.memorial_location }}</p>{% endif %}
+        </div>
+        <aside class="section-card p-6">
+            <h2 class="text-xl font-semibold mb-3">Condolence Message</h2>
+            <form method="post" class="space-y-3">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button class="w-full btn-primary py-2.5">Submit</button>
+            </form>
+        </aside>
+    </section>
+
+    <section class="section-card p-6">
+        <h2 class="text-2xl font-semibold mb-4">Memories Timeline</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+            {% for memory in memorial.memories.all %}
+                <div class="border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-white/60 dark:bg-slate-900/35">
+                    <h3 class="font-semibold">{{ memory.title }}</h3>
+                    <p class="text-sm text-slate-500">{{ memory.memory_date|default:"Undated" }} | {{ memory.get_category_display }}</p>
+                    <p class="mt-2">{{ memory.description }}</p>
+                    {% if memory.photo %}<img src="{{ memory.photo.url }}" class="mt-3 rounded-lg max-h-56 w-full object-cover" alt="memory">{% endif %}
+                    {% if memory.video %}<video src="{{ memory.video.url }}" controls class="mt-3 rounded-lg w-full"></video>{% endif %}
+                </div>
+            {% empty %}
+                <p>No memories added yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="section-card p-6">
+        <h2 class="text-2xl font-semibold mb-4">Media Gallery</h2>
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+            {% for photo in memorial.photos.all %}
+                <figure>
+                    <img src="{{ photo.image.url }}" class="rounded-lg h-44 w-full object-cover" alt="gallery">
+                    <figcaption class="text-sm mt-1">{{ photo.caption }}</figcaption>
+                </figure>
+            {% empty %}
+                <p>No photos yet.</p>
+            {% endfor %}
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+            {% for video in memorial.videos.all %}
+                <div>
+                    {% if video.video_file %}
+                        <video src="{{ video.video_file.url }}" controls class="rounded-lg w-full"></video>
+                    {% elif video.video_url %}
+                        <iframe src="{{ video.video_url|youtube_embed }}" class="w-full h-56 rounded-lg" allowfullscreen></iframe>
+                    {% endif %}
+                    <p class="text-sm mt-1">{{ video.caption }}</p>
+                </div>
+            {% empty %}
+                <p>No videos yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="section-card p-6">
+        <h2 class="text-2xl font-semibold mb-4">Condolences</h2>
+        <div class="space-y-3">
+            {% for condolence in condolences %}
+                <div class="border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-white/70 dark:bg-slate-900/35">
+                    <p class="font-semibold">{{ condolence.visitor_name }}</p>
+                    <p class="text-sm text-slate-500">{{ condolence.created_at }}</p>
+                    <p class="mt-2">{{ condolence.message }}</p>
+                </div>
+            {% empty %}
+                <p>No condolences yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+</article>
+{% endblock %}

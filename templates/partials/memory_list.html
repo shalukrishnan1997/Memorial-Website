@@ -1,0 +1,25 @@
+<div id="memory-list" class="grid md:grid-cols-2 gap-3">
+    {% for memory in memories %}
+        <div class="border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-white/70 dark:bg-slate-900/35">
+            <div class="flex justify-between items-start gap-2">
+                <div>
+                    <h3 class="font-semibold">{{ memory.title }}</h3>
+                    <p class="text-xs text-slate-500">{{ memory.get_category_display }} | {{ memory.memory_date|default:"Undated" }}</p>
+                </div>
+                <button
+                    hx-post="{% url 'memory_delete_htmx' memorial.pk memory.id %}"
+                    hx-target="#memory-list"
+                    hx-swap="outerHTML"
+                    class="btn-danger text-xs"
+                >
+                    Delete
+                </button>
+            </div>
+            <p class="mt-2 text-sm">{{ memory.description }}</p>
+            {% if memory.photo %}<img src="{{ memory.photo.url }}" class="mt-3 rounded-md max-h-44 object-cover w-full" alt="memory">{% endif %}
+            {% if memory.video %}<video src="{{ memory.video.url }}" controls class="mt-3 w-full rounded-md"></video>{% endif %}
+        </div>
+    {% empty %}
+        <p class="text-slate-500">No memories yet. Add one above.</p>
+    {% endfor %}
+</div>

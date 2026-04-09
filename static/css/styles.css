@@ -1,0 +1,160 @@
+[x-cloak] { display: none !important; }
+body { font-family: "Inter", "Segoe UI", Tahoma, sans-serif; }
+.font-display { font-family: "Playfair Display", Georgia, serif; }
+
+.premium-bg {
+    background:
+        radial-gradient(circle at top left, rgba(99, 102, 241, 0.12), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(14, 165, 233, 0.1), transparent 36%),
+        linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+}
+
+.glass-card {
+    background-color: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    box-shadow: 0 18px 50px -24px rgba(15, 23, 42, 0.35);
+    backdrop-filter: blur(10px);
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    box-shadow: 0 10px 30px -14px rgba(79, 70, 229, 0.8);
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 34px -15px rgba(79, 70, 229, 0.9);
+    filter: brightness(1.02);
+}
+
+.btn-soft {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    padding: 0.48rem 0.9rem;
+    border: 1px solid #cbd5e1;
+    background-color: rgba(255, 255, 255, 0.72);
+    color: #0f172a;
+    transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.btn-soft:hover {
+    background-color: rgba(241, 245, 249, 0.95);
+    border-color: #94a3b8;
+    transform: translateY(-1px);
+}
+
+.section-card {
+    border-radius: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.23);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 18px 38px -30px rgba(15, 23, 42, 0.55);
+}
+
+.title-accent {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.subtle-text {
+    color: #475569;
+}
+
+.tab-chip {
+    border-radius: 999px;
+    padding: 0.42rem 0.86rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    border: 1px solid #cbd5e1;
+    background: rgba(248, 250, 252, 0.9);
+    transition: all .18s ease;
+}
+
+.tab-chip:hover {
+    border-color: #94a3b8;
+    background: rgba(241, 245, 249, 0.95);
+}
+
+.btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.7rem;
+    padding: 0.42rem 0.8rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    box-shadow: 0 10px 30px -16px rgba(185, 28, 28, 0.85);
+    transition: transform .18s ease, filter .18s ease;
+}
+
+.btn-danger:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+}
+
+input, textarea, select {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.75rem;
+    padding: 0.625rem 0.8rem;
+    margin-top: 0.25rem;
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+}
+
+label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+
+.dark .glass-card, .dark .section-card {
+    background: rgba(15, 23, 42, 0.82);
+    border-color: rgba(100, 116, 139, 0.34);
+    box-shadow: 0 20px 45px -30px rgba(2, 6, 23, 0.85);
+}
+
+.dark .btn-soft {
+    border-color: rgba(100, 116, 139, 0.65);
+    background-color: rgba(30, 41, 59, 0.86);
+    color: #e2e8f0;
+}
+
+.dark .btn-soft:hover {
+    background-color: rgba(51, 65, 85, 0.95);
+    border-color: rgba(148, 163, 184, 0.7);
+}
+
+.dark .tab-chip {
+    border-color: rgba(100, 116, 139, 0.64);
+    background: rgba(30, 41, 59, 0.9);
+    color: #e2e8f0;
+}
+
+.dark .tab-chip:hover {
+    border-color: rgba(148, 163, 184, 0.75);
+    background: rgba(51, 65, 85, 0.96);
+}
+
+.dark .subtle-text {
+    color: #cbd5e1;
+}
+
+.dark input, .dark textarea, .dark select {
+    background-color: rgba(30, 41, 59, 0.95);
+    border-color: rgba(100, 116, 139, 0.64);
+    color: #f8fafc;
+}
