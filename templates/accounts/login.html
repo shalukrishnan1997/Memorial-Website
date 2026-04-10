@@ -2,7 +2,7 @@
 {% block title %}Login | Memorial Hub{% endblock %}
 {% block content %}
 <div class="max-w-lg mx-auto section-card p-6 md:p-8">
-    <p class="text-sm uppercase tracking-[0.18em] text-indigo-700 dark:text-indigo-300 font-semibold mb-2">Member Access</p>
+    <p class="text-sm uppercase tracking-[0.18em] text-amber-800 dark:text-amber-400 font-semibold mb-2">Member Access</p>
     <h1 class="font-display text-3xl font-semibold mb-5 tracking-tight">Welcome back</h1>
     {% if form.non_field_errors %}
         <div class="mb-4 p-3 rounded-xl bg-red-100 text-red-900 border border-red-200">
@@ -24,7 +24,7 @@
     </form>
     <p class="text-sm mt-4">
         No account yet?
-        <a href="{% url 'register' %}" class="text-indigo-700 dark:text-indigo-300 font-medium">Create one</a>
+        <a href="{% url 'register' %}" class="text-emerald-700 dark:text-emerald-400 font-medium hover:text-amber-700 dark:hover:text-amber-400 transition-colors">Create one</a>
     </p>
 </div>
 {% endblock %}

@@ -2,7 +2,7 @@
 {% block title %}Register | Memorial Hub{% endblock %}
 {% block content %}
 <div class="max-w-lg mx-auto section-card p-6 md:p-8">
-    <p class="text-sm uppercase tracking-[0.18em] text-indigo-700 dark:text-indigo-300 font-semibold mb-2">Get Started</p>
+    <p class="text-sm uppercase tracking-[0.18em] text-amber-800 dark:text-amber-400 font-semibold mb-2">Get Started</p>
     <h1 class="font-display text-3xl font-semibold mb-5 tracking-tight">Create account</h1>
     <form method="post" class="space-y-4">
         {% csrf_token %}
@@ -22,7 +22,7 @@
     </form>
     <p class="text-sm mt-4">
         Already registered?
-        <a href="{% url 'login' %}" class="text-indigo-700 dark:text-indigo-300 font-medium">Login here</a>
+        <a href="{% url 'login' %}" class="text-emerald-700 dark:text-emerald-400 font-medium hover:text-amber-700 dark:hover:text-amber-400 transition-colors">Login here</a>
     </p>
 </div>
 {% endblock %}

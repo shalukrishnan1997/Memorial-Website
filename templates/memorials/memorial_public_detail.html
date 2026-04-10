@@ -11,7 +11,7 @@
             <h1 class="font-display text-4xl font-bold tracking-tight">{{ memorial.full_name }}</h1>
             <p class="text-slate-500 mt-2">{{ memorial.date_of_birth }} - {{ memorial.date_of_death }}</p>
             <p class="mt-3 text-lg italic">{{ memorial.subtitle }}</p>
-            {% if memorial.tribute_quote %}<blockquote class="mt-4 border-l-4 border-indigo-500 pl-4 italic">{{ memorial.tribute_quote }}</blockquote>{% endif %}
+            {% if memorial.tribute_quote %}<blockquote class="mt-4 border-l-4 border-amber-500 pl-4 italic text-slate-700 dark:text-slate-200">{{ memorial.tribute_quote }}</blockquote>{% endif %}
         </div>
     </header>
 
